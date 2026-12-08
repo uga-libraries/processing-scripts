@@ -25,7 +25,7 @@ def check_argument(arguments):
             if directory.endswith('_Access_Copies'):
                 return arguments[1]
             else:
-                print("Collection folder does not follow required naming convention Coll_Access_Copies")
+                print("Collection folder does not follow required naming convention CollID_Access_Copies")
                 sys.exit(1)
         else:
             print("Required argument, collection directory, is not a valid directory")
