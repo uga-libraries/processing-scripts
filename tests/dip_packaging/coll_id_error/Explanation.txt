@@ -1,0 +1,2 @@
+Placeholder for a collection folder that is not named as required,
+so the script will quit with an error message.
