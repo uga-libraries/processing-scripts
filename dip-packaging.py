@@ -10,6 +10,7 @@ Returns: makes or updates coll-id_manifest.csv
 """
 import csv
 import os
+import shutil
 import sys
 import tarfile
 
@@ -36,6 +37,7 @@ for item in os.listdir(coll_dir):
             tar.add(dip_path, arcname=item)
 
         # Delete the unzipped DIP folder.
+        shutil.rmtree(dip_path)
 
         # Calculate the MD5.
 
