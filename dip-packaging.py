@@ -33,18 +33,18 @@ for item in os.listdir(coll_dir):
         dip_path = os.path.join(coll_dir, item)
 
         # Tar and bz2 the contents of the folder to a single zip.
-        zip_name = dip_path + ".tar.bz2"
-        with tarfile.open(zip_name, "w:bz2") as tar:
+        zip_path = dip_path + ".tar.bz2"
+        with tarfile.open(zip_path, "w:bz2") as tar:
             tar.add(dip_path, arcname=item)
 
         # Delete the unzipped DIP folder.
         shutil.rmtree(dip_path)
 
         # Calculate the MD5.
-        with open(zip_name, 'rb') as zip_file:
+        with open(zip_path, 'rb') as zip_file:
             md5 = hashlib.md5(zip_file.read()).hexdigest()
 
         # Save MD5 and zip file name to the manifest.
         with open(manifest_path, 'a', newline='') as manifest_file:
             manifest_writer = csv.writer(manifest_file)
-            manifest_writer.writerow([md5, os.path.basename(zip_name)])
+            manifest_writer.writerow([md5, os.path.basename(zip_path)])
