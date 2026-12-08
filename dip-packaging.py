@@ -11,6 +11,7 @@ Returns: makes or updates coll-id_manifest.csv
 import csv
 import os
 import sys
+import tarfile
 
 # Assigns the required argument to a variable.
 coll_dir = sys.argv[1]
@@ -23,4 +24,19 @@ if not os.path.exists(manifest_path):
         manifest_writer = csv.writer(manifest_file)
         manifest_writer.writerow(['MD5', 'Filename'])
 
-# For every folder in the collection directory, tars and zips, and saves the MD5 to the manifest.
+for item in os.listdir(coll_dir):
+    # Finds every DIP (folder) in the collection directory.
+    # Skips any files, which include the manifest and any zips from previously finished DIPs.
+    if os.path.isdir(os.path.join(coll_dir, item)):
+        dip_path = os.path.join(coll_dir, item)
+
+        # Tar and bz2 the contents of the folder to a single zip.
+        zip_name = dip_path + ".tar.bz2"
+        with tarfile.open(zip_name, "w:bz2") as tar:
+            tar.add(dip_path, arcname=item)
+
+        # Delete the unzipped DIP folder.
+
+        # Calculate the MD5.
+
+        # Save to the manifest.
