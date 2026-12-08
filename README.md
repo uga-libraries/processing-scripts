@@ -48,6 +48,19 @@ it can cause alphabetization differences between the ArchivesSpace import spread
 This will result in the sequential numbers not matching between what this script generates and what is in ArchivesSpace.
 Either check and rename the folders as needed to match ArchivesSpace, or use a different method to add the ids to the folder titles.
 
+### dip-packaging
+
+Script usage: `python /path/to/script /path/to/collection_directory`
+    - collection_directory (required): path to the folder with the DIP folders to package
+      It must be named collectionid_Access_Copies
+
+Tars and zips (bz2) every DIP folder within a collection folder, 
+deletes the unzipped folder if there were no errors during zipping,
+and saves the MD5 of each zip to a manifest.
+
+If a collection already has some completed DIPs,
+it will skip over their zip files and add to the existing manifest.
+
 ### metadata-csv
 
 Script usage: `python /path/to/script /path/to/aips_directory collection_id [er_number]`
