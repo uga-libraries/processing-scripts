@@ -5,6 +5,7 @@ and saves the MD5 to a manifest.
 If the collection folder already contains some DIPs, it adds to the existing manifest.
 
 Parameter: collection_directory (required): path to the folder with the DIP folders to package
+           It must be named collectionid_Access_Copies
 
 Returns: makes or updates coll-id_manifest.csv
 """
@@ -17,10 +18,15 @@ import tarfile
 
 
 def check_argument(arguments):
-    """Checks the one required argument is provided and a valid directory"""
+    """Checks the one required argument is provided and a valid directory, and return if so"""
     if len(arguments) == 2:
-        if os.path.exists(arguments[1]):
-            return arguments[1]
+        directory = arguments[1]
+        if os.path.exists(directory):
+            if directory.endswith('_Access_Copies'):
+                return arguments[1]
+            else:
+                print("Collection folder does not follow required naming convention Coll_Access_Copies")
+                sys.exit(1)
         else:
             print("Required argument, collection directory, is not a valid directory")
             sys.exit(1)
