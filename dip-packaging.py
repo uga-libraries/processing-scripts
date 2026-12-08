@@ -1,6 +1,6 @@
 """
 Tars and zips every DIP folder within a collection folder, deletes the unzipped folder,
-and saves the MD5 to a manifest.
+and saves the MD5 of each zip to a manifest.
 
 If the collection folder already contains some DIPs, it adds to the existing manifest.
 
