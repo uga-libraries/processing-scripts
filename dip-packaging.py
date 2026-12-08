@@ -9,6 +9,7 @@ Parameter: collection_directory (required): path to the folder with the DIP fold
 Returns: makes or updates coll-id_manifest.csv
 """
 import csv
+import hashlib
 import os
 import shutil
 import sys
@@ -40,5 +41,10 @@ for item in os.listdir(coll_dir):
         shutil.rmtree(dip_path)
 
         # Calculate the MD5.
+        with open(zip_name, 'rb') as zip_file:
+            md5 = hashlib.md5(zip_file.read()).hexdigest()
 
-        # Save to the manifest.
+        # Save MD5 and zip file name to the manifest.
+        with open(manifest_path, 'a', newline='') as manifest_file:
+            manifest_writer = csv.writer(manifest_file)
+            manifest_writer.writerow([md5, os.path.basename(zip_name)])
