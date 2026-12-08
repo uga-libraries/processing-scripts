@@ -59,9 +59,15 @@ if __name__ == '__main__':
             dip_path = os.path.join(coll_dir, item)
 
             # Tar and bz2 the contents of the folder to a single zip.
-            zip_path = dip_path + ".tar.bz2"
-            with tarfile.open(zip_path, "w:bz2") as tar:
-                tar.add(dip_path, arcname=item)
+            # Not sure what errors we might encounter,
+            # so adding general error handling to avoid deleting if there are errors.
+            try:
+                zip_path = dip_path + ".tar.bz2"
+                with tarfile.open(zip_path, "w:bz2") as tar:
+                    tar.add(dip_path, arcname=item)
+            except:
+                print(f"Unable to zip {item} - exiting the script")
+                sys.exit(1)
 
             # Delete the unzipped DIP folder.
             shutil.rmtree(dip_path)
